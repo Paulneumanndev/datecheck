@@ -1,0 +1,42 @@
+name: datecheck date and weekday check
+description: Find wrong weekdays, impossible dates, ages that do not add up and dates without a source.
+branding:
+  icon: calendar
+  color: blue
+inputs:
+  draft:
+    description: File whose dates are checked
+    required: true
+  sources:
+    description: Source files or URLs, one per line (optional)
+    default: ""
+  published:
+    description: Publication date, YYYY-MM-DD or today. Enables the checks on ages and "ten years ago"
+    default: ""
+  fail-on:
+    description: any (default), calendar (only findings from arithmetic) or none
+    default: any
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      env:
+        DRAFT: ${{ inputs.draft }}
+        SOURCES: ${{ inputs.sources }}
+        PUBLISHED: ${{ inputs.published }}
+        FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        pip install --quiet "${{ github.action_path }}"
+        args=()
+        while IFS= read -r s; do [ -n "$s" ] && args+=(-s "$s"); done <<< "$SOURCES"
+        [ -n "$PUBLISHED" ] && args+=(--published "$PUBLISHED")
+        set +e
+        datecheck "$DRAFT" "${args[@]}" --fail-on "$FAIL_ON" -f markdown > datecheck-report.md
+        code=$?
+        set -e
+        cat datecheck-report.md >> "$GITHUB_STEP_SUMMARY"
+        cat datecheck-report.md
+        exit $code

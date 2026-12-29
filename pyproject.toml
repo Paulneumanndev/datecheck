@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "datecheck"
+version = "0.1.0"
+description = "Check the dates in a text: wrong weekdays, impossible dates, ages that do not add up, reversed ranges and dates without a source. For AI-written and edited text."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Paul Neumann" }]
+keywords = ["dates", "weekday", "fact-checking", "llm", "hallucination", "evaluation", "journalism", "editing", "verification", "linter"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Text Processing :: Linguistic",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Intended Audience :: Developers",
+  "Environment :: Console",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Paulneumanndev/datecheck"
+Source = "https://github.com/Paulneumanndev/datecheck"
+Issues = "https://github.com/Paulneumanndev/datecheck/issues"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+datecheck = "datecheck.cli:main"
+
+[tool.setuptools]
+packages = ["datecheck"]
